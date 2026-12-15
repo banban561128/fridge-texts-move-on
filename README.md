@@ -1,25 +1,32 @@
 # One of Us Needs to Move On
 
-[![Competition](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
-[![Rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/banban561128/fridge-texts-move-on/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
-[![Reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/banban561128/fridge-texts-move-on/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
+[![bounty](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
+[![rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/banban561128/fridge-texts-move-on/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
+[![reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/banban561128/fridge-texts-move-on/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 
-Entry for the make.fun competition **The Fridge Texts at 3AM**.
+Entry for **The Fridge Texts at 3AM**:
 
 > 3:12 AM: Your ex's hot sauce has been here 214 days. One of us needs to move on, and I'm a fridge.
 
-Character count: 98 / 160
+98 of 160 characters.
 
-## Why it works
+## Why this text lands
 
-- **3:12 AM**: a precise, off-hour timestamp makes the text feel real — not "at night" but the exact minute an appliance decided it had waited long enough.
-- **214 days**: the hot sauce is a leftover from a finished relationship, and the exact count shows someone has been keeping score. The fridge is not reporting food, it is reporting grief that never got thrown out.
-- **"One of us needs to move on, and I'm a fridge"**: breakup language in an appliance's mouth: the fridge cannot leave, so the human is the one who has to. The self-identification at the very end is the reversal.
+A fridge complaining about expired milk would be expected. This one
+instead keeps score of a breakup, down to the day count, using a
+condiment as evidence. The 214 days turn vague lingering into an
+audited fact, and the last clause flips sympathy: the appliance
+sounds like the only adult in the kitchen, yet it is also the one
+physically incapable of leaving. That trapped, reasonable voice is
+the whole joke.
 
-## Run
+## Running it
 
-```sh
+```bash
 python3 main.py
 ```
 
-This validates the entry (single line, 1–160 characters, no leading/trailing whitespace, no double spaces), writes it to `/output/entry.txt`, and prints it with its character count.
+Validation runs first (one line only, trimmed ends, at most 160
+characters); on success the line is saved to `/output/entry.txt`
+and printed with its length and spare room. Failures exit nonzero
+with the reason on stderr.

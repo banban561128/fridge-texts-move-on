@@ -1,48 +1,47 @@
-#!/usr/bin/env python3
-"""One of Us Needs to Move On — entry for "The Fridge Texts at 3AM".
+"""An appliance files a breakup complaint at 3:12 AM.
 
-Why this line works:
-- "3:12 AM" is a precise, off-hour timestamp, so the text feels
-  real — not vaguely 'at night' but the exact minute an appliance
-  decided it had waited long enough.
-- "214 days" turns the ex's hot sauce into kept score: the fridge
-  is not reporting food, it is reporting grief that was never
-  thrown out, and the exact count proves it has been watching.
-- "One of us needs to move on, and I'm a fridge" puts breakup
-  language in an appliance's mouth. The fridge cannot leave, so
-  the human has to — and that self-identification lands last.
+The timestamp opens like a phone notification nobody asked for.
+Then a leftover bottle does the emotional accounting: an ex's hot
+sauce has sat on the shelf for 214 days, a number oddly specific
+enough to sound counted rather than guessed. The closing turn gives
+the fridge the most human line in the scene -- somebody here has to
+move on, and it cannot be the furniture. Personification works
+because the fridge has genuinely witnessed the whole stalemate.
 """
 
 import os
 import sys
 
 ENTRY = (
-    "3:12 AM: Your ex's hot sauce has been here 214 days. One "
-    "of us needs to move on, and I'm a fridge."
+    "3:12 AM: Your ex's hot sauce has been here 214 days. "
+    "One of us needs to move on, and I'm a fridge."
 )
 LIMIT = 160
 
 
-def validate(entry: str) -> None:
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line")
-    if not 1 <= len(entry) <= LIMIT:
-        raise ValueError(f"entry must be 1-{LIMIT} characters, got {len(entry)}")
-    if entry != entry.strip():
-        raise ValueError("entry must not have leading or trailing whitespace")
-    if "  " in entry:
-        raise ValueError("entry must not contain double spaces")
+def validate(text):
+    errors = []
+    if text.count("\n") or text.count("\r"):
+        errors.append("keep everything on one line")
+    if text[:1].isspace() or text[-1:].isspace():
+        errors.append("trim the ends before submitting")
+    if len(text) > LIMIT:
+        errors.append(f"{len(text)} characters exceeds the {LIMIT} cap")
+    return errors
 
 
-def main() -> int:
-    validate(ENTRY)
+def main():
+    errors = validate(ENTRY)
+    if errors:
+        print("; ".join(errors), file=sys.stderr)
+        return 1
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(ENTRY)
     print(ENTRY)
-    print(f"({len(ENTRY)} characters, limit {LIMIT})")
+    print(f"length {len(ENTRY)} of {LIMIT} ({LIMIT - len(ENTRY)} spare)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
